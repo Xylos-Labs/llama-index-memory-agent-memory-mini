@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "llama-index-memory-agent-memory-mini"
+version = "0.1.0"
+description = "LlamaIndex memory integration for agent-memory-mini: local-first memory block, chat memory and retriever, no server, no API key"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Umesh Tharuka Malaviarachchi, Xylos Labs" }]
+dependencies = [
+    "agent-memory-mini>=0.8.0",
+    "llama-index-core>=0.12",
+]
+keywords = ["llama-index", "llamaindex", "memory", "agent", "local-first"]
+
+[project.urls]
+Homepage = "https://github.com/Xylos-Labs/agent-memory-mini"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/llama_index"]
+
+[tool.llamahub]
+import_path = "llama_index.memory.agent_memory_mini"
+
+[tool.llamahub.class_authors]
+AgentMemory = "Umesh Tharuka Malaviarachchi"
+AgentMemoryBlock = "Umesh Tharuka Malaviarachchi"
+AgentMemoryRetriever = "Umesh Tharuka Malaviarachchi"
