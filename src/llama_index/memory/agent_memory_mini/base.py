@@ -122,15 +122,17 @@ class AgentMemory(BaseMemory):
         )
 
     def set(self, messages: List[ChatMessage]) -> None:
-        # Append-only store: set adds the messages; use a new
-        # session_id for a fresh history.
+        # Replace this session's chat history with the given messages.
+        self.reset()
         for message in messages:
             self.put(message)
 
     def reset(self) -> None:
-        # Notes are append-only by design; reset is a no-op marker
-        # kept for interface compatibility.
-        return None
+        # Delete only this session's llamaindex-chat notes; other
+        # notes in the shared store stay untouched.
+        memory = _store(self.store, self.session_id)
+        for record in memory.list(session=self.session_id, tag=_TAG):
+            memory.delete(record["id"])
 
 
 class AgentMemoryRetriever(BaseRetriever):
