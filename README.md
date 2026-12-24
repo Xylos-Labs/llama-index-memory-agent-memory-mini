@@ -38,7 +38,8 @@ from llama_index.memory.agent_memory_mini import AgentMemory
 memory = AgentMemory.from_defaults(store="memory.jsonl", session_id="chat-1")
 ```
 
-Notes are append-only by design, so `reset()` is a no-op - start a
+`reset()` deletes this session's `llamaindex-chat` notes only; other
+notes in the store stay. Or start a
 new `session_id` for a fresh history.
 
 ## Retriever
