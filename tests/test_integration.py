@@ -41,3 +41,17 @@ def test_retriever(tmp_path):
     assert nodes
     assert "friday" in nodes[0].node.get_content()
     assert nodes[0].node.metadata["tags"] == ["policy"]
+
+
+def test_reset_and_set_replace_only_own_session_chat_notes(tmp_path):
+    from agent_memory import Memory
+
+    store = str(tmp_path / "memory.jsonl")
+    memory = AgentMemory.from_defaults(store=store, session_id="s1")
+    memory.put(ChatMessage(role="user", content="old message"))
+    Memory(store, session="s1").remember("cli note", session="s1")
+    memory.set([ChatMessage(role="user", content="new message")])
+    assert [m.content for m in memory.get_all()] == ["new message"]
+    memory.reset()
+    assert memory.get_all() == []
+    assert [r for r in Memory(store).list() if "cli note" in r["text"]]
